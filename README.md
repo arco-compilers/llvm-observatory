@@ -15,7 +15,7 @@ these information:
   (including subexpressions `a` and `b` in `if (a && b)`) evaluated to true or false. This
   gets attached as an overlay to the source view of the LLVM pass.
 
-You can try this tool online at <https://xuhongxu96.github.io/llvm-observatory/> which
+You can try this tool online at <https://xuhongxu.com/llvm-observatory/> which
 runs the latest commit of LLVM. There is also a short helpful guide with the **?** button.
 
 ## How it works
