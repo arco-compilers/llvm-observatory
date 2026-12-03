@@ -90,7 +90,10 @@ jobs:
           TARGET_REF: ${{ inputs.target }}
         run: |
           ref=${TARGET_REF:-$(grep -v '^[[:space:]]*\(#\|$\)' target_commit.txt | head -n1 | tr -d '[:space:]')}
-          commit=$(git ls-remote https://github.com/llvm/llvm-project.git "$ref" "$ref^{}" | tail -n1 | cut -f1)
+          # Only the branch and the tag of that exact name: a bare pattern also matches
+          # any ref ending in it (e.g. refs/remotes/upstream/main, a stale push).
+          commit=$(git ls-remote https://github.com/llvm/llvm-project.git \
+            "refs/heads/$ref" "refs/tags/$ref" "refs/tags/$ref^{}" | tail -n1 | cut -f1)
           # A commit hash is not a ref the remote lists: it stands for itself.
           echo "commit=${commit:-$ref}" >> "$GITHUB_OUTPUT"
           echo "$ref -> ${commit:-$ref}"
