@@ -2,7 +2,7 @@
 // line number, so lines from the build are upstream lines.
 import type { TargetInfo } from "../../core/observatory.ts";
 
-export const PROJECT_URL = "https://github.com/xuhongxu96/llvm-observatory";
+export const PROJECT_URL = "https://github.com/arco-compilers/llvm-observatory";
 
 const REPO = "https://github.com/llvm/llvm-project";
 
