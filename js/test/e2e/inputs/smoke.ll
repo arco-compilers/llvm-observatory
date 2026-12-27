@@ -7,7 +7,7 @@ define i32 @f(i32 %x) {
 
 define float @trigger(float %x) {
 entry:
-  %mul = fmul float %x, 2.000000e+00
+  %mul = fmul reassoc float %x, 2.000000e+00
   %add = fadd reassoc nsz float %mul, %x
   ret float %add
 }
